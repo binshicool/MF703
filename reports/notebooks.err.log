@@ -1,0 +1,90 @@
+Traceback (most recent call last):
+  File "C:\Users\binsh\AppData\Local\pypoetry\Cache\virtualenvs\bu-mf703-3Coxj4BF-py3.10\lib\site-packages\jupyter_core\utils\__init__.py", line 154, in wrapped
+    asyncio.get_running_loop()
+RuntimeError: no running event loop
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\binsh\AppData\Local\pypoetry\Cache\virtualenvs\bu-mf703-3Coxj4BF-py3.10\lib\site-packages\jupyter_cache\executors\utils.py", line 58, in single_nb_execution
+    executenb(
+  File "C:\Users\binsh\AppData\Local\pypoetry\Cache\virtualenvs\bu-mf703-3Coxj4BF-py3.10\lib\site-packages\nbclient\client.py", line 1319, in execute
+    return NotebookClient(nb=nb, resources=resources, km=km, **kwargs).execute()
+  File "C:\Users\binsh\AppData\Local\pypoetry\Cache\virtualenvs\bu-mf703-3Coxj4BF-py3.10\lib\site-packages\jupyter_core\utils\__init__.py", line 158, in wrapped
+    return loop.run_until_complete(inner)
+  File "C:\Users\binsh\anaconda3\lib\asyncio\base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "C:\Users\binsh\AppData\Local\pypoetry\Cache\virtualenvs\bu-mf703-3Coxj4BF-py3.10\lib\site-packages\nbclient\client.py", line 709, in async_execute
+    await self.async_execute_cell(
+  File "C:\Users\binsh\AppData\Local\pypoetry\Cache\virtualenvs\bu-mf703-3Coxj4BF-py3.10\lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "C:\Users\binsh\AppData\Local\pypoetry\Cache\virtualenvs\bu-mf703-3Coxj4BF-py3.10\lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+# Import necessary libraries
+from scipy import stats
+import numpy as np
+
+# --- Demonstrating PDF calculation ---
+
+# Define a value relevant to finance (e.g., a hypothetical return value)
+# For standard distributions (mean=0, std dev=1), a value like 1.5 represents 1.5 standard deviations from the mean.
+value_to_evaluate = 1.5 # e.g., a return of 1.5% (if modeling percentage returns scaled)
+
+# Calculate PDF for the standard Normal distribution
+pdf_normal = stats.norm.pdf(value_to_evaluate)
+print(f"PDF for standard Normal distribution at {value_to_evaluate}: {pdf_normal:.4f}")
+
+# Calculate PDF for a t-distribution (e.g., with 10 degrees of freedom)
+# The t-distribution's shape depends on the degrees of freedom (df)
+degrees_of_freedom = 10
+pdf_t = stats.t.pdf(value_to_evaluate, df=degrees_of_freedom)
+print(f"PDF for t-distribution (df={degrees_of_freedom}) at {value_to_evaluate}: {pdf_t:.4f}")
+
+# --- Demonstrating CDF calculation ---
+
+# Calculate CDF for the standard Normal distribution
+# The CDF represents the probability of observing a value less than or equal to the given value.
+cdf_normal = stats.norm.cdf(value_to_evaluate)
+print(f"\nCDF for standard Normal distribution at {value_to_evaluate}: {cdf_normal:.4f}")
+print(f"Interpretation: Probability of a standard Normal return being <= {value_to_evaluate} is {cdf_normal:.2%}")
+
+
+# Calculate CDF for a t-distribution (e.g., with 10 degrees of freedom)
+cdf_t = stats.t.cdf(value_to_evaluate, df=degrees_of_freedom)
+print(f"CDF for t-distribution (df={degrees_of_freedom}) at {value_to_evaluate}: {cdf_t:.4f}")
+print(f"Interpretation: Probability of a t-distribution (df={degrees_of_freedom}) return being <= {value_to_evaluate} is {cdf_t:.2%}")
+
+
+# --- Demonstrating generating random numbers ---
+
+# Specify the number of random variates to generate
+num_random_variates = 5 # Generate 5 random numbers
+
+# Generate random numbers from the standard Normal distribution
+random_normal_variates = stats.norm.rvs(size=num_random_variates)
+print(f"\nRandom numbers from standard Normal distribution ({num_random_variates}): {random_normal_variates}")
+print("Use case: Simulating potential future returns based on Normal assumption (e.g., in Monte Carlo simulations).")
+
+
+# Generate random numbers from a t-distribution (e.g., with 10 degrees of freedom)
+random_t_variates = stats.t.rvs(df=degrees_of_freedom, size=num_random_variates)
+print(f"\nRandom numbers from t-distribution (df={degrees_of_freedom}) ({num_random_variates}): {random_t_variates}")
+print("Use case: Simulating potential future returns with heavier tails, often more realistic for financial data.")
+------------------
+
+
+[1;31m---------------------------------------------------------------------------[0m
+[1;31mModuleNotFoundError[0m                       Traceback (most recent call last)
+Cell [1;32mIn[35], line 2[0m
+[0;32m      1[0m [38;5;66;03m# Import necessary libraries[39;00m
+[1;32m----> 2[0m [38;5;28;01mfrom[39;00m[38;5;250m [39m[38;5;21;01mscipy[39;00m[38;5;250m [39m[38;5;28;01mimport[39;00m stats
+[0;32m      3[0m [38;5;28;01mimport[39;00m[38;5;250m [39m[38;5;21;01mnumpy[39;00m[38;5;250m [39m[38;5;28;01mas[39;00m[38;5;250m [39m[38;5;21;01mnp[39;00m
+[0;32m      5[0m [38;5;66;03m# --- Demonstrating PDF calculation ---[39;00m
+[0;32m      6[0m 
+[0;32m      7[0m [38;5;66;03m# Define a value relevant to finance (e.g., a hypothetical return value)[39;00m
+[0;32m      8[0m [38;5;66;03m# For standard distributions (mean=0, std dev=1), a value like 1.5 represents 1.5 standard deviations from the mean.[39;00m
+
+[1;31mModuleNotFoundError[0m: No module named 'scipy'
+
